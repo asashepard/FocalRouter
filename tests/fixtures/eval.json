@@ -1,0 +1,5 @@
+[
+  { "prompt": "Hello world", "answer": "Hello world" },
+  { "prompt": "What is 2+2?", "answer": "4" },
+  { "prompt": "Translate 'hola' to English", "answer": "hello" }
+]
