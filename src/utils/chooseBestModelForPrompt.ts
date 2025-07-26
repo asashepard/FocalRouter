@@ -3,7 +3,7 @@ import {
     filterByContext,
     MODEL_REGISTRY,
     ModelInfo
-} from "./modelRegistry";
+} from "../modelRegistry";
 import { classifyTask } from "./classifyTask";
 import { queryRouterLLM } from "./routerLLM";
 import { DEFAULT_PIPELINE, STEP_CATALOG } from "./stepRegistry";

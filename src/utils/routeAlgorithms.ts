@@ -1,4 +1,4 @@
-import { ModelInfo, blendedPrice } from "./modelRegistry";
+import { ModelInfo, blendedPrice } from "../modelRegistry";
 
 /* ───── Monte-Carlo Thompson-sampling bandit ───── */
 export const banditRank = (

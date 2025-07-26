@@ -1,6 +1,9 @@
 {
-  "extends": "./node_modules/react-scripts/tsconfig.json",
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
     "jsx": "react-jsx",
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
@@ -8,5 +11,5 @@
     "strict": true,
     "skipLibCheck": true
   },
-  "include": ["src"]
+  "include": ["src/**/*", "scripts/**/*", "tests/**/*", "data/**/*", "types/**/*"],
 }

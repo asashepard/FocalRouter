@@ -1,0 +1,41 @@
+[
+  {
+    "name": "gpt-4o-mini",
+    "provider": "openai",
+    "chatOrCode": "chat",
+    "ctxSize": 128000,
+    "priceIn": 0.0005,
+    "priceOut": 0.0015,
+    "scores": { "reasoning": 9.5, "knowledge": 9.1, "math": 9.0, "truth": 9.3, "code": 8.8 },
+    "latency": 0.3,
+    "lastUpdated": "2025-07-26T00:00:00Z",
+    "dataVersion": "0.1.0",
+    "source": "dummy-seed"
+  },
+  {
+    "name": "claude-3-sonnet",
+    "provider": "anthropic",
+    "chatOrCode": "chat",
+    "ctxSize": 200000,
+    "priceIn": 0.0008,
+    "priceOut": 0.0024,
+    "scores": { "reasoning": 9.3, "knowledge": 9.0, "math": 8.9, "truth": 9.4, "code": 8.6 },
+    "latency": 0.35,
+    "lastUpdated": "2025-07-26T00:00:00Z",
+    "dataVersion": "0.1.0",
+    "source": "dummy-seed"
+  },
+  {
+    "name": "codegemma-7b",
+    "provider": "google",
+    "chatOrCode": "code",
+    "ctxSize": 16384,
+    "priceIn": 0.0001,
+    "priceOut": 0.0001,
+    "scores": { "reasoning": 7.5, "knowledge": 7.8, "math": 7.2, "truth": 7.6, "code": 8.9 },
+    "latency": 0.25,
+    "lastUpdated": "2025-07-26T00:00:00Z",
+    "dataVersion": "0.1.0",
+    "source": "dummy-seed"
+  }
+]

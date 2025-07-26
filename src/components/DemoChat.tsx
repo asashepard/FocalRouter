@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import { chooseBestModelForPrompt } from "../utils/chooseBestModelForPrompt";
 import { callLLM, ChatMessage } from "../utils/providerCalls";
-import { ModelInfo } from "../utils/modelRegistry";
+import { ModelInfo } from "../modelRegistry";
 
 type HistoryItem = {
     sender: "user" | "assistant";

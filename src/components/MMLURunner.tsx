@@ -4,7 +4,7 @@ import { sampleWithSeed } from "../utils/seedTools";
 import { chooseBestModelForPrompt } from "../utils/chooseBestModelForPrompt";
 import { callLLM } from "../utils/providerCalls";
 import { pushEntry } from "./Leaderboard";
-import { MODEL_REGISTRY } from "../utils/modelRegistry";
+import { MODEL_REGISTRY } from "../modelRegistry";
 
 type State = "idle" | "running" | "done" | "fail";
 

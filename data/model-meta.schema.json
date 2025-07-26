@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ModelMeta",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "provider": { "type": "string" },
+    "chatOrCode": { "type": "string", "enum": ["chat", "code"] },
+    "ctxSize": { "type": "integer" },
+    "priceIn": { "type": "number" },
+    "priceOut": { "type": "number" },
+    "scores": {
+      "type": "object",
+      "properties": {
+        "reasoning": { "type": "number" },
+        "knowledge": { "type": "number" },
+        "math": { "type": "number" },
+        "truth": { "type": "number" },
+        "code": { "type": "number" }
+      },
+      "required": ["reasoning", "knowledge", "math", "truth", "code"]
+    },
+    "latency": { "type": "number" },
+    "lastUpdated": { "type": "string", "format": "date-time" },
+    "dataVersion": { "type": "string" },
+    "source": { "type": "string" }
+  },
+  "required": [
+    "name",
+    "provider",
+    "chatOrCode",
+    "ctxSize",
+    "priceIn",
+    "priceOut",
+    "scores",
+    "latency",
+    "lastUpdated",
+    "dataVersion",
+    "source"
+  ],
+  "additionalProperties": false
+}
