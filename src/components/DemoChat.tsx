@@ -1,197 +1,135 @@
-import React, { useState, useEffect, useRef } from "react";
-import ReactMarkdown from "react-markdown";
-import { chooseBestModelForPrompt } from "../utils/chooseBestModelForPrompt";
-import { callLLM, ChatMessage } from "../utils/providerCalls";
-import { ModelInfo } from "../modelRegistry";
+import React, { useState, useEffect, useRef } from 'react';
+import ReactMarkdown from 'react-markdown';
+import chooseBestModelForPrompt from '../chooseBestModelForPrompt';
+import { callLLM, ChatMessage } from '../utils/callLLM';
+import { ModelMeta } from '../modelRegistry';
 
-type HistoryItem = {
-    sender: "user" | "assistant";
-    text: string;
-    model?: string;
-    steps?: string;
-    estimated_tokens?: number;
-    query_cost_usd?: number;
+type Msg = {
+  sender: 'user' | 'assistant';
+  text: string;
+  model?: string;
+  tokens?: number;
+  usd?: number;
 };
 
-const SEED: HistoryItem[] = [
-    {
-        sender: "assistant",
-        text:
-            "How can I help you today?"
-    }
-];
+const SEED: Msg[] = [{ sender: 'assistant', text: 'How can I help you today?' }];
+const providers = ['openai', 'hf', 'mistral'] as const;
+
+const blended = (m: ModelMeta) => (m.priceIn + m.priceOut) / 2;
 
 export default function DemoChat() {
-    const [msgs, setMsgs] = useState<HistoryItem[]>(() => {
-        try {
-            const stored = JSON.parse(
-                localStorage.getItem("demoChatMessages") || "[]"
-            ) as HistoryItem[];
-            return stored.length ? stored : SEED;
-        } catch {
-            return SEED;
-        }
+  const [msgs, setMsgs] = useState<Msg[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem('demoChatMessages') || '[]') || SEED;
+    } catch {
+      return SEED;
+    }
+  });
+  const [prompt, setPrompt] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [needKeys, setNeedKeys] = useState(false);
+  const endRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    localStorage.setItem('demoChatMessages', JSON.stringify(msgs));
+    endRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [msgs]);
+
+  const send = async () => {
+    if (!prompt.trim()) return;
+    const userMsg: Msg = { sender: 'user', text: prompt };
+    setMsgs(p => [...p, userMsg]);
+    setPrompt('');
+    setBusy(true);
+
+    try {
+      const history: ChatMessage[] = [...msgs, userMsg].map(m => ({
+        role: m.sender,
+        content: m.text
+      }));
+      const model = chooseBestModelForPrompt(prompt);
+      const reply = await callLLM(model.provider, model.name, history);
+
+      const tokens = Math.floor((prompt.length + reply.length) / 4);
+      const usd = (tokens * blended(model)) / 1_000_000;
+
+      setMsgs(p => [...p, { sender: 'assistant', text: reply, model: model.name, tokens, usd }]);
+    } catch (e: any) {
+      setMsgs(p => [...p, { sender: 'assistant', text: `Error: ${e.message}` }]);
+      if (e.message.includes('Missing API key')) setNeedKeys(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const onEnter = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      send();
+    }
+  };
+
+  const saveKeys = () => {
+    const obj: Record<string, string> = JSON.parse(localStorage.getItem('apiKeys') || '{}');
+    providers.forEach(id => {
+      const el = document.getElementById(`k-${id}`) as HTMLInputElement;
+      obj[id] = el?.value.trim() || '';
     });
-    const [prompt, setPrompt] = useState("");
-    const [busy, setBusy] = useState(false);
-    const [needKeys, setNeedKeys] = useState(false);
-    const endRef = useRef<HTMLDivElement | null>(null);
-    const [openSteps, setOpenSteps] = useState<Record<number, boolean>>({});
+    localStorage.setItem('apiKeys', JSON.stringify(obj));
+    setNeedKeys(false);
+  };
 
-    useEffect(() => {
-        endRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, [msgs]);
+  return (
+    <div style={{ border: '1px solid #eee', borderRadius: 8, padding: 16 }}>
+      <div style={{ fontWeight: 600, marginBottom: 8 }}>Router Chat</div>
 
-    useEffect(() => {
-        localStorage.setItem("demoChatMessages", JSON.stringify(msgs));
-    }, [msgs]);
-
-    const apiKeys: Record<string, string> = JSON.parse(
-        localStorage.getItem("apiKeys") || "{}"
-    );
-
-    const send = async () => {
-        if (!prompt.trim()) return;
-
-        const userMsg: HistoryItem = { sender: "user", text: prompt };
-        const history = [...msgs, userMsg];
-        setMsgs(history);
-        setPrompt("");
-        setBusy(true);
-
-        try {
-            const conv: ChatMessage[] = history.map((m) => ({
-                role: m.sender,
-                content: m.text
-            }));
-
-            const [modelInfo, steps] = (await chooseBestModelForPrompt(
-                prompt,
-                apiKeys
-            )) as [ModelInfo, string[]];
-
-            const reply = await callLLM(
-                modelInfo.provider,
-                modelInfo.name,
-                conv,
-                apiKeys
-            );
-
-            const tok = Math.floor((prompt.length + reply.length) / 4);
-            const cost =
-                (tok *
-                    (modelInfo.inputPricePerMillion +
-                        modelInfo.outputPricePerMillion)) /
-                (2 * 1_000_000);
-
-            setMsgs((prev) => [
-                ...prev,
-                {
-                    sender: "assistant",
-                    text: reply,
-                    model: modelInfo.name,
-                    steps: steps.join(" → "),
-                    estimated_tokens: tok,
-                    query_cost_usd: cost
-                }
-            ]);
-        } catch (e: any) {
-            setMsgs((prev) => [
-                ...prev,
-                { sender: "assistant", text: `Error: ${e.message}` }
-            ]);
-            if (e.message.includes("key")) setNeedKeys(true);
-        } finally {
-            setBusy(false);
-        }
-    };
-
-    const saveKeys = () => {
-        const fields = ["openai", "google", "mistral"] as const;
-        const obj: Record<string, string> = {};
-        fields.forEach((f) => {
-            const el = document.getElementById(`k-${f}`) as HTMLInputElement | null;
-            obj[f] = el?.value.trim() || "";
-        });
-        localStorage.setItem("apiKeys", JSON.stringify(obj));
-        setNeedKeys(false);
-    };
-
-    const onEnter = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-        if (e.key === "Enter" && !e.shiftKey) {
-            e.preventDefault();
-            send();
-        }
-    };
-
-    return (
-        <div style={{ border: "1px solid #eee", borderRadius: 8, padding: 16 }}>
-            <div style={{ fontWeight: 600, marginBottom: 8 }}>Router Chat</div>
-            <div style={{ height: 400, overflowY: "auto", marginBottom: 8 }}>
-                {msgs.map((m, i) => (
-                    <div key={i} style={{ marginBottom: 12 }}>
-                        <div
-                            style={{
-                                textAlign: m.sender === "user" ? "right" : "left"
-                            }}
-                        >
-                            <ReactMarkdown>{m.text}</ReactMarkdown>
-                            {m.model && (
-                                <div
-                                    style={{ fontSize: 12, color: "#007aff", cursor: "pointer" }}
-                                    onClick={() =>
-                                        setOpenSteps((o) => ({ ...o, [i]: !o[i] }))
-                                    }
-                                >
-                                    ({m.model})
-                                </div>
-                            )}
-                        </div>
-                        {openSteps[i] && m.steps && (
-                            <pre
-                                style={{
-                                    background: "#f6f6f6",
-                                    padding: 6,
-                                    borderRadius: 4,
-                                    fontSize: 11,
-                                    whiteSpace: "pre-wrap"
-                                }}
-                            >
-                                {m.steps}
-                            </pre>
-                        )}
-                    </div>
-                ))}
-                <div ref={endRef} />
-            </div>
-            <textarea
-                style={{ width: "100%", height: 60, marginBottom: 8 }}
-                value={prompt}
-                placeholder="Ask me anything…"
-                onChange={(e) => setPrompt(e.target.value)}
-                onKeyDown={onEnter}
-            />
-            <button onClick={send} disabled={busy}>
-                {busy ? "Sending…" : "Send"}
-            </button>
-
-            {needKeys && (
-                <div style={{ marginTop: 16, border: "1px solid #ccc", padding: 12 }}>
-                    <div style={{ fontWeight: 600, marginBottom: 8 }}>API Keys</div>
-                    {(["openai", "google", "mistral"] as const).map((id) => (
-                        <input
-                            key={id}
-                            id={`k-${id}`}
-                            placeholder={`${id} key`}
-                            defaultValue={apiKeys[id] || ""}
-                            style={{ marginBottom: 6, width: "100%" }}
-                        />
-                    ))}
-                    <button onClick={saveKeys} style={{ marginTop: 8 }}>
-                        Save
-                    </button>
+      <div style={{ height: 400, overflowY: 'auto', marginBottom: 8 }}>
+        {msgs.map((m, i) => (
+          <div key={i} style={{ marginBottom: 12 }}>
+            <div style={{ textAlign: m.sender === 'user' ? 'right' : 'left' }}>
+              <ReactMarkdown>{m.text}</ReactMarkdown>
+              {m.model && (
+                <div style={{ fontSize: 12, color: '#007aff' }}>
+                  ({m.model}, {m.tokens} tok, ${m.usd?.toFixed(4)})
                 </div>
-            )}
+              )}
+            </div>
+          </div>
+        ))}
+        <div ref={endRef} />
+      </div>
+
+      <textarea
+        style={{ width: '100%', height: 60, marginBottom: 8 }}
+        value={prompt}
+        placeholder="Ask me anything…"
+        onChange={e => setPrompt(e.target.value)}
+        onKeyDown={onEnter}
+      />
+      <button onClick={send} disabled={busy}>
+        {busy ? 'Sending…' : 'Send'}
+      </button>
+
+      {needKeys && (
+        <div style={{ marginTop: 16, border: '1px solid #ccc', padding: 12 }}>
+          <div style={{ fontWeight: 600, marginBottom: 8 }}>API Keys</div>
+          {providers.map(id => (
+            <input
+              key={id}
+              id={`k-${id}`}
+              placeholder={`${id} key`}
+              defaultValue={
+                (JSON.parse(localStorage.getItem('apiKeys') || '{}') as Record<string, string>)[id] ||
+                ''
+              }
+              style={{ marginBottom: 6, width: '100%' }}
+            />
+          ))}
+          <button onClick={saveKeys} style={{ marginTop: 8 }}>
+            Save
+          </button>
         </div>
-    );
+      )}
+    </div>
+  );
 }

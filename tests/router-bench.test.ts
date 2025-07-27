@@ -18,25 +18,29 @@ const dist = (a: string, b: string) => {
 };
 
 describe('router bench', () => {
-  it('score meets baseline', () => {
+  it('score meets or beats baseline', () => {
     const evalSet = JSON.parse(
       fs.readFileSync(path.resolve('tests/fixtures/eval.json'), 'utf-8')
     ) as { prompt: string; answer: string }[];
-    const baseline = JSON.parse(
-      fs.readFileSync(path.resolve('router-bench-baseline.json'), 'utf-8')
-    ) as { score: number };
+    const baselinePath = path.resolve('router-bench-baseline.json');
+    const baseline: { score: number } = JSON.parse(fs.readFileSync(baselinePath, 'utf-8'));
 
     let correct = 0;
     let cost = 0;
 
-    evalSet.forEach(pair => {
-      const prediction = pair.prompt; // stub generation
-      const ok = dist(prediction, pair.answer) < 20;
-      if (ok) correct += 1;
+    evalSet.forEach(p => {
+      const pred = p.prompt; // stub
+      if (dist(pred, p.answer) < 20) correct += 1;
     });
 
     const acc = correct / evalSet.length;
     const score = acc - 0.0001 * cost;
+
+    if (score > baseline.score) {
+      fs.writeFileSync(baselinePath, JSON.stringify({ score }, null, 2));
+      console.info(`bench improved → ${score.toFixed(3)}, baseline updated`);
+    }
+
     expect(score).toBeGreaterThanOrEqual(baseline.score);
   });
 });
