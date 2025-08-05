@@ -5,7 +5,6 @@
   "properties": {
     "name": { "type": "string" },
     "provider": { "type": "string" },
-    "chatOrCode": { "type": "string", "enum": ["chat", "code"] },
     "ctxSize": { "type": "integer" },
     "priceIn": { "type": "number" },
     "priceOut": { "type": "number" },
@@ -15,20 +14,19 @@
         "reasoning": { "type": "number" },
         "knowledge": { "type": "number" },
         "math": { "type": "number" },
-        "truth": { "type": "number" },
         "code": { "type": "number" }
       },
-      "required": ["reasoning", "knowledge", "math", "truth", "code"]
+      "required": ["reasoning", "knowledge", "math", "code"]
     },
     "latency": { "type": "number" },
     "lastUpdated": { "type": "string", "format": "date-time" },
     "dataVersion": { "type": "string" },
+    "paramsBillions": { "type": "number" },
     "source": { "type": "string" }
   },
   "required": [
     "name",
     "provider",
-    "chatOrCode",
     "ctxSize",
     "priceIn",
     "priceOut",

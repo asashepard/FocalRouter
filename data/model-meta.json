@@ -1,41 +1,470 @@
 [
   {
-    "name": "gpt-4o-mini",
+    "name": "Cran-May/tempmotacilla-cinerea-0308",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 50.59894860885105,
+      "knowledge": 47.224069148936174,
+      "math": 55.51359516616314,
+      "code": 12.669531249999999
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.546Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "djuna/Q2.5-Veltha-14B",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 49.75243239928858,
+      "knowledge": 47.759677895981085,
+      "math": 47.88519637462236,
+      "code": 12.261718749999998
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.551Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "djuna/Q2.5-Veltha-14B-0.5",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 50.318125985703354,
+      "knowledge": 47.722739361702125,
+      "math": 43.73111782477341,
+      "code": 14.171614583333332
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.551Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "Lunzima/NQLSG-Qwen2.5-14B-MegaFusion-v8.8",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 50.74642495052259,
+      "knowledge": 48.03671690307329,
+      "math": 42.37160120845921,
+      "code": 21.06640625
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.549Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "Lunzima/NQLSG-Qwen2.5-14B-MegaFusion-v9.1",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 50.73787805937095,
+      "knowledge": 47.23330378250591,
+      "math": 54.68277945619335,
+      "code": 14.757812499999998
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.549Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "marcuscedricridia/Cheng-2",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 49.97518634878575,
+      "knowledge": 44.59219858156028,
+      "math": 54.38066465256798,
+      "code": 12.016666666666664
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.552Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "marcuscedricridia/Cheng-2-v1.1",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 50.248143037694966,
+      "knowledge": 45.29403073286053,
+      "math": 53.92749244712991,
+      "code": 11.491145833333336
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.552Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "notbdq/Qwen2.5-14B-Instruct-1M-GRPO-Reasoning",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 45.658280600233155,
+      "knowledge": 42.77297576832151,
+      "math": 53.02114803625378,
+      "code": 11.350000000000003
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.553Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.77,
+    "source": "hf-api"
+  },
+  {
+    "name": "Quazim0t0/Fugazi14b",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 56.092125930693726,
+      "knowledge": 49.0802304964539,
+      "math": 46.52567975830816,
+      "code": 16.419010416666662
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.549Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.66,
+    "source": "hf-api"
+  },
+  {
+    "name": "Quazim0t0/Lineage-14B",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 56.02223040682762,
+      "knowledge": 49.006353427895974,
+      "math": 42.44712990936556,
+      "code": 17.032812499999995
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.549Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.66,
+    "source": "hf-api"
+  },
+  {
+    "name": "Quazim0t0/MFDOOM-14B",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 55.53057914384544,
+      "knowledge": 49.17257683215129,
+      "math": 52.64350453172205,
+      "code": 14.207031250000005
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.549Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.66,
+    "source": "hf-api"
+  },
+  {
+    "name": "Quazim0t0/MFGRIMM-14B",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 55.52294469432744,
+      "knowledge": 49.07099586288417,
+      "math": 50.60422960725075,
+      "code": 13.783593750000001
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.549Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.66,
+    "source": "hf-api"
+  },
+  {
+    "name": "Quazim0t0/Rune-14b",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 56.053987787163095,
+      "knowledge": 49.01558806146573,
+      "math": 45.84592145015105,
+      "code": 16.29348958333333
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.549Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.66,
+    "source": "hf-api"
+  },
+  {
+    "name": "Quazim0t0/SuperNova14b",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 56.0926914908668,
+      "knowledge": 49.27415780141844,
+      "math": 43.957703927492446,
+      "code": 16.31510416666666
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.549Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.66,
+    "source": "hf-api"
+  },
+  {
+    "name": "RDson/WomboCombo-R1-Coder-14B-Preview",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 48.154142488726684,
+      "knowledge": 46.30984042553191,
+      "math": 59.89425981873112,
+      "code": 22.014843749999997
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.549Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.77,
+    "source": "hf-api"
+  },
+  {
+    "name": "Sakalti/Saka-14B",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 49.72322791125956,
+      "knowledge": 48.84013002364066,
+      "math": 40.93655589123867,
+      "code": 20.740885416666668
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.550Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "sometimesanotion/LamarckInfusion-14B-v1",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 50.34764346772722,
+      "knowledge": 48.62773345153664,
+      "math": 41.69184290030212,
+      "code": 20.903645833333332
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.553Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "sometimesanotion/LamarckInfusion-14B-v2",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 50.84149099483824,
+      "knowledge": 49.07099586288417,
+      "math": 43.8821752265861,
+      "code": 22.40755208333333
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.553Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "sometimesanotion/LamarckInfusion-14B-v2-hi",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 50.65842470890095,
+      "knowledge": 48.94171099290781,
+      "math": 42.296072507552864,
+      "code": 20.156510416666666
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.553Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "sometimesanotion/LamarckInfusion-14B-v2-lo",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 50.25299157009956,
+      "knowledge": 48.85859929078014,
+      "math": 42.37160120845921,
+      "code": 22.02135416666667
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.553Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "sometimesanotion/LamarckInfusion-14B-v3",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 50.091807278816894,
+      "knowledge": 48.96941489361702,
+      "math": 41.23867069486405,
+      "code": 19.652604166666666
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.553Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "sometimesanotion/Qwenvergence-14B-v10",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 46.74625368312197,
+      "knowledge": 47.10401891252955,
+      "math": 47.88519637462236,
+      "code": 22.325260416666662
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.554Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "wanlige/li-14b-v0.4",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 50.384177102490106,
+      "knowledge": 46.30060579196218,
+      "math": 55.740181268882175,
+      "code": 16.349999999999998
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.554Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.77,
+    "source": "hf-api"
+  },
+  {
+    "name": "wanlige/li-14b-v0.4-slerp0.1",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 50.88127296750732,
+      "knowledge": 47.71350472813239,
+      "math": 53.32326283987915,
+      "code": 11.750000000000002
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.554Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.766,
+    "source": "hf-api"
+  },
+  {
+    "name": "Xiaojian9992024/Qwen2.5-THREADRIPPER-Medium-Censored",
+    "provider": "huggingface",
+    "scores": {
+      "reasoning": 49.11232867574543,
+      "knowledge": 43.65026595744681,
+      "math": 53.398791540785496,
+      "code": 10.683333333333335
+    },
+    "ctxSize": 8192,
+    "priceIn": 0.0002,
+    "priceOut": 0.0002,
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:13.550Z",
+    "dataVersion": "0.1.0",
+    "paramsBillions": 14.77,
+    "source": "hf-api"
+  },
+  {
+    "name": "gpt-4o",
     "provider": "openai",
-    "chatOrCode": "chat",
     "ctxSize": 128000,
-    "priceIn": 0.0005,
-    "priceOut": 0.0015,
-    "scores": { "reasoning": 9.5, "knowledge": 9.1, "math": 9.0, "truth": 9.3, "code": 8.8 },
-    "latency": 0.3,
-    "lastUpdated": "2025-07-26T00:00:00Z",
+    "priceIn": 0,
+    "priceOut": 0,
+    "scores": {
+      "reasoning": 0,
+      "knowledge": 0,
+      "math": 0,
+      "code": 0
+    },
+    "latency": 0,
+    "lastUpdated": "2025-08-05T03:24:11.915Z",
     "dataVersion": "0.1.0",
-    "source": "dummy-seed"
-  },
-  {
-    "name": "claude-3-sonnet",
-    "provider": "anthropic",
-    "chatOrCode": "chat",
-    "ctxSize": 200000,
-    "priceIn": 0.0008,
-    "priceOut": 0.0024,
-    "scores": { "reasoning": 9.3, "knowledge": 9.0, "math": 8.9, "truth": 9.4, "code": 8.6 },
-    "latency": 0.35,
-    "lastUpdated": "2025-07-26T00:00:00Z",
-    "dataVersion": "0.1.0",
-    "source": "dummy-seed"
-  },
-  {
-    "name": "codegemma-7b",
-    "provider": "google",
-    "chatOrCode": "code",
-    "ctxSize": 16384,
-    "priceIn": 0.0001,
-    "priceOut": 0.0001,
-    "scores": { "reasoning": 7.5, "knowledge": 7.8, "math": 7.2, "truth": 7.6, "code": 8.9 },
-    "latency": 0.25,
-    "lastUpdated": "2025-07-26T00:00:00Z",
-    "dataVersion": "0.1.0",
-    "source": "dummy-seed"
+    "source": "openai-price",
+    "paramsBillions": 0
   }
 ]

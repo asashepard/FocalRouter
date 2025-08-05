@@ -36,10 +36,6 @@ export function filterByCtx(min: number): ModelMeta[] {
   return getRegistry().filter(m => m.ctxSize >= min);
 }
 
-export function modelsByTask(task: 'chat' | 'code'): ModelMeta[] {
-  return getRegistry().filter(m => m.chatOrCode === task);
-}
-
 export function blendedCost(m: ModelMeta): number {
   return (m.priceIn + m.priceOut) / 2;
 }

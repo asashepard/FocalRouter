@@ -41,5 +41,22 @@ export async function callLLM(
     history.map(m => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.content}`).join('\n') +
     '\nAssistant:';
 
-  return fn({ modelId, prompt, maxTokens, strategy });
+  try {
+    return await fn({ modelId, prompt, maxTokens, strategy })
+  } catch (e: any) {
+    /* if the HF provider hit a 404, remember that model so we skip it next time */
+    const isHF = prov === 'hf'
+    const is404 =
+      (e?.response && e.response.status === 404) ||
+      (typeof e?.status === 'number' && e.status === 404) ||
+      /404/.test(String(e?.message))
+
+    if (isHF && is404) {
+      const bad = new Set<string>(JSON.parse(localStorage.getItem('hf404') || '[]'))
+      bad.add(modelId)
+      localStorage.setItem('hf404', JSON.stringify([...bad]))
+    }
+
+    throw e   // re-throw so upstream UI still shows the error message
+  }
 }
